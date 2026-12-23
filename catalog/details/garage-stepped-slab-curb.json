@@ -1,0 +1,525 @@
+{
+  "type": "CAD::Detail",
+  "version": "1.0",
+  "scale": "1-1/2\" = 1'-0\"",
+  "metadata": {
+    "id": "garage-stepped-slab-curb",
+    "title": "Garage-to-House Stepped Slab Curb Detail",
+    "description": "Stepped concrete curb separating an unconditioned sloped garage slab from a raised conditioned house slab, with thermal break insulation, vapor barrier, rigid sub-slab foam, sill anchorage, and fire-rated gypsum wall separation.",
+    "category": "Foundation",
+    "tags": [
+      "foundation",
+      "slab",
+      "garage",
+      "curb",
+      "stepped-slab",
+      "concrete",
+      "insulation",
+      "residential"
+    ],
+    "notes": [
+      "Origin (0, 0) is at the garage-facing top corner of the raised concrete curb (underside of sill gasket).",
+      "Concrete curb keeps sill framing 10\" above the sloped garage slab and 6\" above the conditioned house slab to protect framing from moisture and road salt.",
+      "Vertical 2\" rigid foam thermally breaks the garage slab from the house curb and foundation, while continuous vapor barrier and 2\" sub-slab insulation protect the conditioned floor."
+    ]
+  },
+  "geometry": [
+    {
+      "componentId": "curb_footing_slab_house",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [26, -6],
+        [6, -6],
+        [6, 0],
+        [0, 0],
+        [0, -16],
+        [-4, -16],
+        [-4, -24],
+        [10, -24],
+        [10, -14],
+        [14, -10],
+        [26, -10]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 3.0
+    },
+    {
+      "componentId": "garage_slab_outline",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-24, -10.5],
+        [-2.5, -10],
+        [-2.5, -14],
+        [-24, -14.5]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 3.0
+    },
+    {
+      "componentId": "garage_isolation_joint",
+      "type": "CAD::Shape::Rectangle",
+      "x": -2.5,
+      "y": -14,
+      "width": 0.5,
+      "height": 4,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_joint_hatch_1",
+      "type": "CAD::Shape::Line",
+      "x1": -2.5,
+      "y1": -11.0,
+      "x2": -2.0,
+      "y2": -10.5,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_joint_hatch_2",
+      "type": "CAD::Shape::Line",
+      "x1": -2.5,
+      "y1": -12.25,
+      "x2": -2.0,
+      "y2": -11.75,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_joint_hatch_3",
+      "type": "CAD::Shape::Line",
+      "x1": -2.5,
+      "y1": -13.5,
+      "x2": -2.0,
+      "y2": -13.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_joint_sealant",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-2.6, -10.0],
+        [-2.25, -9.8],
+        [-1.9, -10.0]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "vertical_thermal_break",
+      "type": "ConstructReference",
+      "constructId": "rigid-insulation.json",
+      "x": 0,
+      "y": -16,
+      "rotation": 90,
+      "parameterOverrides": {
+        "length": 6,
+        "thickness": 2,
+        "cellWidth": 2
+      }
+    },
+    {
+      "componentId": "house_sub_slab_vapor_barrier",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [26, -10.35],
+        [14.2, -10.35],
+        [10.35, -14.2],
+        [10.35, -24.35],
+        [-4.2, -24.35]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeDasharray": "6,3",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_sub_slab_insulation",
+      "type": "ConstructReference",
+      "constructId": "rigid-insulation.json",
+      "x": 14.2,
+      "y": -12.5,
+      "rotation": 0,
+      "parameterOverrides": {
+        "length": 11.8,
+        "thickness": 2,
+        "cellWidth": 2
+      }
+    },
+    {
+      "componentId": "rebar_curb_footing_l_bar",
+      "type": "ConstructReference",
+      "constructId": "rebar-longitudinal.json",
+      "x": 4.25,
+      "y": -21.0,
+      "rotation": 90,
+      "parameterOverrides": {
+        "barLength": 18,
+        "hookLength": 5.5,
+        "leftHook": "up",
+        "rightHook": "none"
+      }
+    },
+    {
+      "componentId": "rebar_footing_bottom_dots",
+      "type": "ConstructReference",
+      "constructId": "rebar-section.json",
+      "x": -1.0,
+      "y": -20.4,
+      "rotation": 0,
+      "parameterOverrides": {
+        "rebarSize": "#4",
+        "gridX": 2,
+        "gridY": 1,
+        "spacingX": 8
+      }
+    },
+    {
+      "componentId": "rebar_house_slab_bent",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [26, -8.0],
+        [8.5, -8.0],
+        [8.5, -13.0]
+      ],
+      "closed": false,
+      "cornerRadius": 1.75,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 4.0
+    },
+    {
+      "componentId": "rebar_house_slab_dots",
+      "type": "ConstructReference",
+      "constructId": "rebar-section.json",
+      "x": 14.0,
+      "y": -8.45,
+      "rotation": 0,
+      "parameterOverrides": {
+        "rebarSize": "#3",
+        "gridX": 2,
+        "gridY": 1,
+        "spacingX": 6
+      }
+    },
+    {
+      "componentId": "rebar_garage_slab",
+      "type": "ConstructReference",
+      "constructId": "rebar-longitudinal.json",
+      "x": -24,
+      "y": -12.35,
+      "rotation": 0,
+      "parameterOverrides": {
+        "barLength": 19.5,
+        "leftHook": "none",
+        "rightHook": "none"
+      }
+    },
+    {
+      "componentId": "rebar_garage_slab_dots",
+      "type": "ConstructReference",
+      "constructId": "rebar-section.json",
+      "x": -15.0,
+      "y": -12.75,
+      "rotation": 0,
+      "parameterOverrides": {
+        "rebarSize": "#3",
+        "gridX": 2,
+        "gridY": 1,
+        "spacingX": 6.5
+      }
+    },
+    {
+      "componentId": "garage_base_bottom",
+      "type": "CAD::Shape::Line",
+      "x1": -24,
+      "y1": -18.5,
+      "x2": -4.0,
+      "y2": -18.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_gravel_1",
+      "type": "CAD::Shape::Polyline",
+      "points": [[-17.2, -17.6], [-16.4, -16.7], [-15.8, -17.7]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_gravel_2",
+      "type": "CAD::Shape::Circle",
+      "cx": -13.6,
+      "cy": -15.8,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_gravel_3",
+      "type": "CAD::Shape::Polyline",
+      "points": [[-11.2, -17.4], [-10.4, -16.5], [-9.8, -17.5]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "garage_gravel_4",
+      "type": "CAD::Shape::Circle",
+      "cx": -7.5,
+      "cy": -15.6,
+      "r": 0.35,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_base_bottom",
+      "type": "CAD::Shape::Line",
+      "x1": 10.35,
+      "y1": -16.5,
+      "x2": 26,
+      "y2": -16.5,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_gravel_1",
+      "type": "CAD::Shape::Polyline",
+      "points": [[12.2, -15.7], [13.0, -14.8], [13.6, -15.8]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_gravel_2",
+      "type": "CAD::Shape::Circle",
+      "cx": 15.8,
+      "cy": -14.0,
+      "r": 0.35,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_gravel_3",
+      "type": "CAD::Shape::Polyline",
+      "points": [[18.4, -15.6], [19.2, -14.7], [19.8, -15.7]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_gravel_4",
+      "type": "CAD::Shape::Circle",
+      "cx": 21.4,
+      "cy": -14.2,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_1",
+      "type": "CAD::Shape::Line",
+      "x1": -2.0,
+      "y1": -24.5,
+      "x2": -3.8,
+      "y2": -26.3,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_2",
+      "type": "CAD::Shape::Line",
+      "x1": 2.0,
+      "y1": -24.5,
+      "x2": 0.2,
+      "y2": -26.3,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_3",
+      "type": "CAD::Shape::Line",
+      "x1": 6.0,
+      "y1": -24.5,
+      "x2": 4.2,
+      "y2": -26.3,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sill_gasket",
+      "type": "CAD::Shape::Rectangle",
+      "x": 0.25,
+      "y": 0,
+      "width": 5.5,
+      "height": 0.25,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sill_plate",
+      "type": "ConstructReference",
+      "constructId": "wood-section.json",
+      "x": 0.25,
+      "y": 0.25,
+      "rotation": 0,
+      "parameterOverrides": {
+        "lumberSize": "2x6"
+      }
+    },
+    {
+      "componentId": "anchor_bolt",
+      "type": "ConstructReference",
+      "constructId": "anchor-bolt.json",
+      "x": 2.75,
+      "y": 0,
+      "rotation": 0,
+      "parameterOverrides": {
+        "diameter": "1/2\"",
+        "boltType": "j-bolt",
+        "embedment": 8,
+        "plateThickness": 1.75,
+        "projection": 3.0,
+        "hookLength": 2.0,
+        "hookDirection": "left",
+        "washerWidth": 2.5
+      }
+    },
+    {
+      "componentId": "wall_stud_left",
+      "type": "CAD::Shape::Line",
+      "x1": 0.25,
+      "y1": 1.75,
+      "x2": 0.25,
+      "y2": 18,
+      "color": "auto",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "wall_stud_right",
+      "type": "CAD::Shape::Line",
+      "x1": 5.75,
+      "y1": 1.75,
+      "x2": 5.75,
+      "y2": 18,
+      "color": "auto",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "garage_type_x_gypsum",
+      "type": "CAD::Shape::Rectangle",
+      "x": -0.375,
+      "y": 0.25,
+      "width": 0.625,
+      "height": 17.75,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "house_drywall",
+      "type": "CAD::Shape::Rectangle",
+      "x": 5.75,
+      "y": 0.25,
+      "width": 0.5,
+      "height": 17.75,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "house_curb_trim",
+      "type": "CAD::Shape::Rectangle",
+      "x": 6.0,
+      "y": -5.5,
+      "width": 0.25,
+      "height": 5.75,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_baseboard",
+      "type": "CAD::Shape::Rectangle",
+      "x": 6.25,
+      "y": 0.25,
+      "width": 0.5,
+      "height": 3.5,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "house_finish_floor",
+      "type": "CAD::Shape::Rectangle",
+      "x": 6.0,
+      "y": -6.0,
+      "width": 20.0,
+      "height": 0.5,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "breakline_wall_top",
+      "type": "ConstructReference",
+      "constructId": "breakline.json",
+      "x": 3.0,
+      "y": 15,
+      "rotation": 0,
+      "parameterOverrides": {
+        "length": 12,
+        "maskHeight": 5,
+        "maskSide": "top",
+        "scale": "1-1/2\" = 1'-0\""
+      }
+    },
+    {
+      "componentId": "breakline_garage_left",
+      "type": "ConstructReference",
+      "constructId": "breakline.json",
+      "x": -19.0,
+      "y": -13.5,
+      "rotation": 90,
+      "parameterOverrides": {
+        "length": 13,
+        "maskHeight": 6,
+        "maskSide": "top",
+        "scale": "1-1/2\" = 1'-0\""
+      }
+    },
+    {
+      "componentId": "breakline_house_right",
+      "type": "ConstructReference",
+      "constructId": "breakline.json",
+      "x": 22.5,
+      "y": -10.5,
+      "rotation": 90,
+      "parameterOverrides": {
+        "length": 15,
+        "maskHeight": 5,
+        "maskSide": "bottom",
+        "scale": "1-1/2\" = 1'-0\""
+      }
+    }
+  ]
+}
