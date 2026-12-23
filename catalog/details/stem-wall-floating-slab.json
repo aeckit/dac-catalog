@@ -1,0 +1,758 @@
+{
+  "type": "CAD::Detail",
+  "version": "1.0",
+  "scale": "1-1/2\" = 1'-0\"",
+  "metadata": {
+    "id": "stem-wall-floating-slab",
+    "title": "Stem Wall with Floating Slab-on-Grade Detail",
+    "description": "Poured concrete stem wall and spread footing with isolated floating slab, sub-slab rigid foam, continuous vapor barrier, exterior insulation, waterproofing, and perimeter footing drain.",
+    "category": "Foundation",
+    "tags": [
+      "foundation",
+      "stem-wall",
+      "slab",
+      "floating-slab",
+      "drainage",
+      "concrete",
+      "insulation",
+      "residential"
+    ],
+    "notes": [
+      "Origin (0, 0) is at the exterior top corner of the concrete stem wall (underside of sill gasket).",
+      "8\" concrete stem wall bears on an 18\" x 8\" spread footing with shear keyway and continuous exterior perimeter drain wrapped in filter fabric.",
+      "4\" interior floating slab is isolated from the stem wall with a 1/2\" compressible expansion joint and continuous turned-up vapor barrier over 2\" rigid foam and 4\" compacted granular base."
+    ]
+  },
+  "geometry": [
+    {
+      "componentId": "stem_wall_outline",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [0, -24],
+        [0, 0],
+        [8, 0],
+        [8, -24]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 3.0
+    },
+    {
+      "componentId": "footing_outline",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [0, -24],
+        [-5, -24],
+        [-5, -32],
+        [13, -32],
+        [13, -24],
+        [8, -24]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 3.0
+    },
+    {
+      "componentId": "stem_wall_keyway",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [0, -24],
+        [2.25, -24],
+        [2.75, -25.5],
+        [5.25, -25.5],
+        [5.75, -24],
+        [8, -24]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "floating_slab_outline",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [34, 0],
+        [8.5, 0],
+        [8.5, -4],
+        [34, -4]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 3.0
+    },
+    {
+      "componentId": "isolation_joint",
+      "type": "CAD::Shape::Rectangle",
+      "x": 8.0,
+      "y": -4,
+      "width": 0.5,
+      "height": 4,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "isolation_joint_hatch_1",
+      "type": "CAD::Shape::Line",
+      "x1": 8.0,
+      "y1": -1.0,
+      "x2": 8.5,
+      "y2": -0.5,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "isolation_joint_hatch_2",
+      "type": "CAD::Shape::Line",
+      "x1": 8.0,
+      "y1": -2.25,
+      "x2": 8.5,
+      "y2": -1.75,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "isolation_joint_hatch_3",
+      "type": "CAD::Shape::Line",
+      "x1": 8.0,
+      "y1": -3.5,
+      "x2": 8.5,
+      "y2": -3.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "rebar_stem_footing_l_bar",
+      "type": "ConstructReference",
+      "constructId": "rebar-longitudinal.json",
+      "x": 5.5,
+      "y": -29.0,
+      "rotation": 90,
+      "parameterOverrides": {
+        "barLength": 26,
+        "hookLength": 5.0,
+        "leftHook": "down",
+        "rightHook": "none"
+      }
+    },
+    {
+      "componentId": "rebar_footing_dots",
+      "type": "ConstructReference",
+      "constructId": "rebar-section.json",
+      "x": -2.0,
+      "y": -28.4,
+      "rotation": 0,
+      "parameterOverrides": {
+        "rebarSize": "#4",
+        "gridX": 3,
+        "gridY": 1,
+        "spacingX": 6
+      }
+    },
+    {
+      "componentId": "rebar_stem_horizontal_dots",
+      "type": "ConstructReference",
+      "constructId": "rebar-section.json",
+      "x": 6.1,
+      "y": -20.0,
+      "rotation": 0,
+      "parameterOverrides": {
+        "rebarSize": "#4",
+        "gridX": 1,
+        "gridY": 3,
+        "spacingY": 8
+      }
+    },
+    {
+      "componentId": "rebar_slab_longitudinal",
+      "type": "ConstructReference",
+      "constructId": "rebar-longitudinal.json",
+      "x": 10.5,
+      "y": -2.0,
+      "rotation": 0,
+      "parameterOverrides": {
+        "barLength": 23.5,
+        "leftHook": "none",
+        "rightHook": "none"
+      }
+    },
+    {
+      "componentId": "rebar_slab_transverse_dots",
+      "type": "ConstructReference",
+      "constructId": "rebar-section.json",
+      "x": 13.0,
+      "y": -2.45,
+      "rotation": 0,
+      "parameterOverrides": {
+        "rebarSize": "#3",
+        "gridX": 3,
+        "gridY": 1,
+        "spacingX": 6.5
+      }
+    },
+    {
+      "componentId": "waterproofing_membrane",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-0.15, -1.0],
+        [-0.15, -24.0]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeDasharray": "6,3",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "exterior_rigid_insulation",
+      "type": "ConstructReference",
+      "constructId": "rigid-insulation.json",
+      "x": -0.3,
+      "y": -24,
+      "rotation": 90,
+      "parameterOverrides": {
+        "length": 23,
+        "thickness": 2,
+        "cellWidth": 2
+      }
+    },
+    {
+      "componentId": "drip_flashing",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-0.55, 2.25],
+        [-0.55, 0.1],
+        [-2.5, -0.55],
+        [-2.5, -1.6],
+        [-2.7, -1.4]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_vapor_barrier",
+      "type": "ConstructReference",
+      "constructId": "vapor-barrier.json",
+      "x": 8.1,
+      "y": -4.25,
+      "rotation": 0,
+      "parameterOverrides": {
+        "length": 25.9,
+        "leftLeg": 4.25,
+        "rightLeg": 0,
+        "leftDir": "up"
+      }
+    },
+    {
+      "componentId": "sub_slab_rigid_insulation",
+      "type": "ConstructReference",
+      "constructId": "rigid-insulation.json",
+      "x": 8.0,
+      "y": -6.5,
+      "rotation": 0,
+      "parameterOverrides": {
+        "length": 26,
+        "thickness": 2,
+        "cellWidth": 2
+      }
+    },
+    {
+      "componentId": "granular_base_bottom",
+      "type": "CAD::Shape::Line",
+      "x1": 8.0,
+      "y1": -10.5,
+      "x2": 34,
+      "y2": -10.5,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_1",
+      "type": "CAD::Shape::Polyline",
+      "points": [[9.6, -9.8], [10.4, -8.9], [11.0, -9.9]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_2",
+      "type": "CAD::Shape::Polyline",
+      "points": [[12.5, -7.8], [13.3, -7.0], [13.9, -7.9]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_3",
+      "type": "CAD::Shape::Polyline",
+      "points": [[15.6, -9.7], [16.5, -8.8], [17.0, -9.8]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_4",
+      "type": "CAD::Shape::Polyline",
+      "points": [[18.6, -7.9], [19.4, -7.1], [20.0, -8.0]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_5",
+      "type": "CAD::Shape::Polyline",
+      "points": [[21.8, -9.8], [22.6, -8.9], [23.2, -9.9]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_6",
+      "type": "CAD::Shape::Polyline",
+      "points": [[25.0, -7.8], [25.8, -7.0], [26.4, -7.9]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_gravel_7",
+      "type": "CAD::Shape::Polyline",
+      "points": [[27.4, -9.7], [28.2, -8.8], [28.8, -9.8]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_pebble_1",
+      "type": "CAD::Shape::Circle",
+      "cx": 11.8,
+      "cy": -9.0,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_pebble_2",
+      "type": "CAD::Shape::Circle",
+      "cx": 15.0,
+      "cy": -7.8,
+      "r": 0.35,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_pebble_3",
+      "type": "CAD::Shape::Circle",
+      "cx": 18.0,
+      "cy": -9.3,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_pebble_4",
+      "type": "CAD::Shape::Circle",
+      "cx": 21.0,
+      "cy": -7.6,
+      "r": 0.35,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_pebble_5",
+      "type": "CAD::Shape::Circle",
+      "cx": 24.4,
+      "cy": -9.2,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sub_slab_pebble_6",
+      "type": "CAD::Shape::Circle",
+      "cx": 27.6,
+      "cy": -7.6,
+      "r": 0.35,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_filter_fabric",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-5.25, -31.75],
+        [-11.5, -31.75],
+        [-11.5, -22.5],
+        [-2.5, -22.5],
+        [-2.5, -24.0]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeDasharray": "4,3",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_pipe_outer",
+      "type": "CAD::Shape::Circle",
+      "cx": -8.25,
+      "cy": -28.0,
+      "r": 2.0,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "drain_pipe_inner",
+      "type": "CAD::Shape::Circle",
+      "cx": -8.25,
+      "cy": -28.0,
+      "r": 1.7,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_gravel_1",
+      "type": "CAD::Shape::Polyline",
+      "points": [[-10.9, -24.4], [-10.1, -23.6], [-9.5, -24.5]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_gravel_2",
+      "type": "CAD::Shape::Polyline",
+      "points": [[-7.2, -24.3], [-6.4, -23.5], [-5.9, -24.4]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_gravel_3",
+      "type": "CAD::Shape::Circle",
+      "cx": -8.6,
+      "cy": -24.6,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_gravel_4",
+      "type": "CAD::Shape::Circle",
+      "cx": -6.0,
+      "cy": -26.5,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_gravel_5",
+      "type": "CAD::Shape::Circle",
+      "cx": -10.6,
+      "cy": -30.5,
+      "r": 0.3,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "drain_gravel_6",
+      "type": "CAD::Shape::Polyline",
+      "points": [[-6.8, -31.0], [-6.0, -30.2], [-5.5, -31.1]],
+      "closed": true,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "finish_grade_exterior",
+      "type": "CAD::Shape::Line",
+      "x1": -20,
+      "y1": -9.8,
+      "x2": -2.3,
+      "y2": -8.0,
+      "color": "auto",
+      "strokeWidth": 3.0
+    },
+    {
+      "componentId": "grade_hatch_1",
+      "type": "CAD::Shape::Line",
+      "x1": -4.5,
+      "y1": -8.25,
+      "x2": -6.3,
+      "y2": -10.05,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "grade_hatch_2",
+      "type": "CAD::Shape::Line",
+      "x1": -9.0,
+      "y1": -8.7,
+      "x2": -10.8,
+      "y2": -10.5,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "grade_hatch_3",
+      "type": "CAD::Shape::Line",
+      "x1": -13.5,
+      "y1": -9.15,
+      "x2": -15.3,
+      "y2": -10.95,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "grade_hatch_4",
+      "type": "CAD::Shape::Line",
+      "x1": -17.5,
+      "y1": -9.55,
+      "x2": -19.3,
+      "y2": -11.35,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_footing_1",
+      "type": "CAD::Shape::Line",
+      "x1": -3.0,
+      "y1": -32.2,
+      "x2": -4.8,
+      "y2": -34.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_footing_2",
+      "type": "CAD::Shape::Line",
+      "x1": 1.5,
+      "y1": -32.2,
+      "x2": -0.3,
+      "y2": -34.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_footing_3",
+      "type": "CAD::Shape::Line",
+      "x1": 6.0,
+      "y1": -32.2,
+      "x2": 4.2,
+      "y2": -34.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "earth_hatch_footing_4",
+      "type": "CAD::Shape::Line",
+      "x1": 10.5,
+      "y1": -32.2,
+      "x2": 8.7,
+      "y2": -34.0,
+      "color": "auto",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sill_gasket",
+      "type": "CAD::Shape::Rectangle",
+      "x": 0,
+      "y": 0,
+      "width": 5.5,
+      "height": 0.25,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "sill_plate",
+      "type": "ConstructReference",
+      "constructId": "wood-section.json",
+      "x": 0,
+      "y": 0.25,
+      "rotation": 0,
+      "parameterOverrides": {
+        "lumberSize": "2x6"
+      }
+    },
+    {
+      "componentId": "anchor_bolt",
+      "type": "ConstructReference",
+      "constructId": "anchor-bolt.json",
+      "x": 2.75,
+      "y": 0,
+      "rotation": 0,
+      "parameterOverrides": {
+        "diameter": "1/2\"",
+        "boltType": "j-bolt",
+        "embedment": 8,
+        "plateThickness": 1.75,
+        "projection": 3.0,
+        "hookLength": 2.0,
+        "hookDirection": "right",
+        "washerWidth": 2.5
+      }
+    },
+    {
+      "componentId": "wall_stud_left",
+      "type": "CAD::Shape::Line",
+      "x1": 0,
+      "y1": 1.75,
+      "x2": 0,
+      "y2": 18,
+      "color": "auto",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "wall_stud_right",
+      "type": "CAD::Shape::Line",
+      "x1": 5.5,
+      "y1": 1.75,
+      "x2": 5.5,
+      "y2": 18,
+      "color": "auto",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "exterior_sheathing",
+      "type": "CAD::Shape::Rectangle",
+      "x": -0.5,
+      "y": 0.25,
+      "width": 0.5,
+      "height": 17.75,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "sheathing_nail_1",
+      "type": "ConstructReference",
+      "constructId": "nail.json",
+      "x": -0.5,
+      "y": 4,
+      "rotation": 0,
+      "parameterOverrides": {
+        "nailSize": "8d"
+      }
+    },
+    {
+      "componentId": "sheathing_nail_2",
+      "type": "ConstructReference",
+      "constructId": "nail.json",
+      "x": -0.5,
+      "y": 11,
+      "rotation": 0,
+      "parameterOverrides": {
+        "nailSize": "8d"
+      }
+    },
+    {
+      "componentId": "wrb_membrane",
+      "type": "CAD::Shape::Line",
+      "x1": -0.65,
+      "y1": 0.25,
+      "x2": -0.65,
+      "y2": 18,
+      "color": "auto",
+      "strokeDasharray": "5,3",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "exterior_siding",
+      "type": "CAD::Shape::Rectangle",
+      "x": -1.5,
+      "y": 0.25,
+      "width": 0.65,
+      "height": 17.75,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "interior_drywall",
+      "type": "CAD::Shape::Rectangle",
+      "x": 5.5,
+      "y": 0.5,
+      "width": 0.5,
+      "height": 17.5,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 2.0
+    },
+    {
+      "componentId": "interior_baseboard",
+      "type": "CAD::Shape::Rectangle",
+      "x": 6.0,
+      "y": 0.5,
+      "width": 0.5,
+      "height": 3.5,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "interior_finish_floor",
+      "type": "CAD::Shape::Rectangle",
+      "x": 5.5,
+      "y": 0,
+      "width": 28.5,
+      "height": 0.5,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "breakline_wall_top",
+      "type": "ConstructReference",
+      "constructId": "breakline.json",
+      "x": 2.25,
+      "y": 15,
+      "rotation": 0,
+      "parameterOverrides": {
+        "length": 13,
+        "maskHeight": 5,
+        "maskSide": "top",
+        "scale": "1-1/2\" = 1'-0\""
+      }
+    },
+    {
+      "componentId": "breakline_slab_right",
+      "type": "ConstructReference",
+      "constructId": "breakline.json",
+      "x": 30,
+      "y": -5.25,
+      "rotation": 90,
+      "parameterOverrides": {
+        "length": 16,
+        "maskHeight": 6,
+        "maskSide": "bottom",
+        "scale": "1-1/2\" = 1'-0\""
+      }
+    }
+  ]
+}
