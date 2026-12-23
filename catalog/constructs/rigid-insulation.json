@@ -1,0 +1,505 @@
+{
+  "type": "CAD::Construct",
+  "version": "1.0",
+  "scale": "1:1",
+  "metadata": {
+    "id": "rigid-insulation",
+    "title": "Rigid Foam Insulation Board",
+    "description": "Parametric rigid foam insulation board (XPS/EPS/Polyiso) with repeating architectural diagonal cross-hatch linework.",
+    "category": "Envelope",
+    "tags": [
+      "insulation",
+      "rigid-foam",
+      "thermal",
+      "foundation",
+      "envelope"
+    ],
+    "notes": [
+      "Origin (0, 0) is located at the bottom-left corner of the insulation board.",
+      "Board length extends along +X and board thickness extends along +Y; use ConstructReference rotation for vertical orientation.",
+      "Outer frame and internal diagonal X-hatch lines use 1.0 pt fine weight per DaC drawing conventions."
+    ]
+  },
+  "parameters": {
+    "length": {
+      "type": "number",
+      "default": 24,
+      "value": 24,
+      "min": 2,
+      "max": 96,
+      "step": 0.5,
+      "label": "Board Length (in)"
+    },
+    "thickness": {
+      "type": "number",
+      "default": 2,
+      "value": 2,
+      "min": 0.5,
+      "max": 6,
+      "step": 0.5,
+      "label": "Board Thickness (in)"
+    },
+    "cellWidth": {
+      "type": "number",
+      "default": 2,
+      "value": 2,
+      "min": 1,
+      "max": 8,
+      "step": 0.5,
+      "label": "Hatch Cell Width (in)"
+    }
+  },
+  "geometry": [
+    {
+      "componentId": "insulation_outline",
+      "type": "CAD::Shape::Rectangle",
+      "x": 0,
+      "y": 0,
+      "width": "{parameters.length}",
+      "height": "{parameters.thickness}",
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "x_0_a",
+      "type": "CAD::Shape::Line",
+      "x1": "0 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(1 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(1 * {parameters.cellWidth}, {parameters.length}) - 0 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "0 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_0_b",
+      "type": "CAD::Shape::Line",
+      "x1": "0 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(1 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(1 * {parameters.cellWidth}, {parameters.length}) - 0 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "0 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_1_a",
+      "type": "CAD::Shape::Line",
+      "x1": "1 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(2 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(2 * {parameters.cellWidth}, {parameters.length}) - 1 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "1 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_1_b",
+      "type": "CAD::Shape::Line",
+      "x1": "1 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(2 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(2 * {parameters.cellWidth}, {parameters.length}) - 1 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "1 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_2_a",
+      "type": "CAD::Shape::Line",
+      "x1": "2 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(3 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(3 * {parameters.cellWidth}, {parameters.length}) - 2 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "2 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_2_b",
+      "type": "CAD::Shape::Line",
+      "x1": "2 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(3 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(3 * {parameters.cellWidth}, {parameters.length}) - 2 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "2 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_3_a",
+      "type": "CAD::Shape::Line",
+      "x1": "3 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(4 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(4 * {parameters.cellWidth}, {parameters.length}) - 3 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "3 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_3_b",
+      "type": "CAD::Shape::Line",
+      "x1": "3 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(4 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(4 * {parameters.cellWidth}, {parameters.length}) - 3 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "3 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_4_a",
+      "type": "CAD::Shape::Line",
+      "x1": "4 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(5 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(5 * {parameters.cellWidth}, {parameters.length}) - 4 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "4 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_4_b",
+      "type": "CAD::Shape::Line",
+      "x1": "4 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(5 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(5 * {parameters.cellWidth}, {parameters.length}) - 4 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "4 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_5_a",
+      "type": "CAD::Shape::Line",
+      "x1": "5 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(6 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(6 * {parameters.cellWidth}, {parameters.length}) - 5 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "5 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_5_b",
+      "type": "CAD::Shape::Line",
+      "x1": "5 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(6 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(6 * {parameters.cellWidth}, {parameters.length}) - 5 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "5 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_6_a",
+      "type": "CAD::Shape::Line",
+      "x1": "6 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(7 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(7 * {parameters.cellWidth}, {parameters.length}) - 6 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "6 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_6_b",
+      "type": "CAD::Shape::Line",
+      "x1": "6 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(7 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(7 * {parameters.cellWidth}, {parameters.length}) - 6 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "6 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_7_a",
+      "type": "CAD::Shape::Line",
+      "x1": "7 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(8 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(8 * {parameters.cellWidth}, {parameters.length}) - 7 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "7 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_7_b",
+      "type": "CAD::Shape::Line",
+      "x1": "7 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(8 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(8 * {parameters.cellWidth}, {parameters.length}) - 7 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "7 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_8_a",
+      "type": "CAD::Shape::Line",
+      "x1": "8 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(9 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(9 * {parameters.cellWidth}, {parameters.length}) - 8 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "8 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_8_b",
+      "type": "CAD::Shape::Line",
+      "x1": "8 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(9 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(9 * {parameters.cellWidth}, {parameters.length}) - 8 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "8 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_9_a",
+      "type": "CAD::Shape::Line",
+      "x1": "9 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(10 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(10 * {parameters.cellWidth}, {parameters.length}) - 9 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "9 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_9_b",
+      "type": "CAD::Shape::Line",
+      "x1": "9 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(10 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(10 * {parameters.cellWidth}, {parameters.length}) - 9 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "9 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_10_a",
+      "type": "CAD::Shape::Line",
+      "x1": "10 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(11 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(11 * {parameters.cellWidth}, {parameters.length}) - 10 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "10 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_10_b",
+      "type": "CAD::Shape::Line",
+      "x1": "10 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(11 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(11 * {parameters.cellWidth}, {parameters.length}) - 10 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "10 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_11_a",
+      "type": "CAD::Shape::Line",
+      "x1": "11 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(12 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(12 * {parameters.cellWidth}, {parameters.length}) - 11 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "11 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_11_b",
+      "type": "CAD::Shape::Line",
+      "x1": "11 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(12 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(12 * {parameters.cellWidth}, {parameters.length}) - 11 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "11 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_12_a",
+      "type": "CAD::Shape::Line",
+      "x1": "12 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(13 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(13 * {parameters.cellWidth}, {parameters.length}) - 12 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "12 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_12_b",
+      "type": "CAD::Shape::Line",
+      "x1": "12 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(13 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(13 * {parameters.cellWidth}, {parameters.length}) - 12 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "12 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_13_a",
+      "type": "CAD::Shape::Line",
+      "x1": "13 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(14 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(14 * {parameters.cellWidth}, {parameters.length}) - 13 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "13 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_13_b",
+      "type": "CAD::Shape::Line",
+      "x1": "13 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(14 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(14 * {parameters.cellWidth}, {parameters.length}) - 13 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "13 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_14_a",
+      "type": "CAD::Shape::Line",
+      "x1": "14 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(15 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(15 * {parameters.cellWidth}, {parameters.length}) - 14 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "14 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_14_b",
+      "type": "CAD::Shape::Line",
+      "x1": "14 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(15 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(15 * {parameters.cellWidth}, {parameters.length}) - 14 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "14 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_15_a",
+      "type": "CAD::Shape::Line",
+      "x1": "15 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(16 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(16 * {parameters.cellWidth}, {parameters.length}) - 15 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "15 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_15_b",
+      "type": "CAD::Shape::Line",
+      "x1": "15 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(16 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(16 * {parameters.cellWidth}, {parameters.length}) - 15 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "15 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_16_a",
+      "type": "CAD::Shape::Line",
+      "x1": "16 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(17 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(17 * {parameters.cellWidth}, {parameters.length}) - 16 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "16 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_16_b",
+      "type": "CAD::Shape::Line",
+      "x1": "16 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(17 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(17 * {parameters.cellWidth}, {parameters.length}) - 16 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "16 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_17_a",
+      "type": "CAD::Shape::Line",
+      "x1": "17 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(18 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(18 * {parameters.cellWidth}, {parameters.length}) - 17 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "17 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_17_b",
+      "type": "CAD::Shape::Line",
+      "x1": "17 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(18 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(18 * {parameters.cellWidth}, {parameters.length}) - 17 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "17 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_18_a",
+      "type": "CAD::Shape::Line",
+      "x1": "18 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(19 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(19 * {parameters.cellWidth}, {parameters.length}) - 18 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "18 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_18_b",
+      "type": "CAD::Shape::Line",
+      "x1": "18 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(19 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(19 * {parameters.cellWidth}, {parameters.length}) - 18 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "18 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_19_a",
+      "type": "CAD::Shape::Line",
+      "x1": "19 * {parameters.cellWidth}",
+      "y1": 0,
+      "x2": "Math.min(20 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} * (Math.min(20 * {parameters.cellWidth}, {parameters.length}) - 19 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "19 * {parameters.cellWidth} < {parameters.length}"
+    },
+    {
+      "componentId": "x_19_b",
+      "type": "CAD::Shape::Line",
+      "x1": "19 * {parameters.cellWidth}",
+      "y1": "{parameters.thickness}",
+      "x2": "Math.min(20 * {parameters.cellWidth}, {parameters.length})",
+      "y2": "{parameters.thickness} - {parameters.thickness} * (Math.min(20 * {parameters.cellWidth}, {parameters.length}) - 19 * {parameters.cellWidth}) / {parameters.cellWidth}",
+      "color": "auto",
+      "strokeWidth": 1.0,
+      "visible": "19 * {parameters.cellWidth} < {parameters.length}"
+    }
+  ]
+}
