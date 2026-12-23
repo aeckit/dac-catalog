@@ -1,0 +1,122 @@
+{
+  "type": "CAD::Construct",
+  "version": "1.0",
+  "scale": "1:1",
+  "metadata": {
+    "id": "vapor-barrier",
+    "title": "Vapor Barrier Membrane",
+    "description": "Parametric dashed vapor barrier / waterproofing membrane line with optional left and right turned-up or turned-down legs.",
+    "category": "Envelope",
+    "tags": [
+      "membrane",
+      "vapor-barrier",
+      "moisture",
+      "foundation",
+      "envelope"
+    ],
+    "notes": [
+      "Origin (0, 0) is located at the left end of the horizontal membrane run.",
+      "Rendered as a continuous 1.0 pt dashed polyline per DaC drawing conventions for membranes.",
+      "Left and right return legs can independently turn up (+Y), turn down (-Y), or be set to 0 for flat runs."
+    ]
+  },
+  "parameters": {
+    "length": {
+      "type": "number",
+      "default": 24,
+      "value": 24,
+      "min": 2,
+      "step": 0.5,
+      "label": "Run Length (in)"
+    },
+    "leftLeg": {
+      "type": "number",
+      "default": 0,
+      "value": 0,
+      "min": 0,
+      "step": 0.5,
+      "label": "Left Return Leg (in)"
+    },
+    "rightLeg": {
+      "type": "number",
+      "default": 0,
+      "value": 0,
+      "min": 0,
+      "step": 0.5,
+      "label": "Right Return Leg (in)"
+    },
+    "leftDir": {
+      "type": "string",
+      "default": "up",
+      "value": "up",
+      "label": "Left Leg Direction",
+      "options": [
+        {
+          "value": "up",
+          "label": "Turned Up (+Y)",
+          "variables": {
+            "dir": 1
+          }
+        },
+        {
+          "value": "down",
+          "label": "Turned Down (-Y)",
+          "variables": {
+            "dir": -1
+          }
+        }
+      ]
+    },
+    "rightDir": {
+      "type": "string",
+      "default": "up",
+      "value": "up",
+      "label": "Right Leg Direction",
+      "options": [
+        {
+          "value": "up",
+          "label": "Turned Up (+Y)",
+          "variables": {
+            "dir": 1
+          }
+        },
+        {
+          "value": "down",
+          "label": "Turned Down (-Y)",
+          "variables": {
+            "dir": -1
+          }
+        }
+      ]
+    }
+  },
+  "geometry": [
+    {
+      "componentId": "membrane_line",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [
+          0,
+          "{parameters.leftDir.dir} * {parameters.leftLeg}"
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          "{parameters.length}",
+          0
+        ],
+        [
+          "{parameters.length}",
+          "{parameters.rightDir.dir} * {parameters.rightLeg}"
+        ]
+      ],
+      "closed": false,
+      "color": "auto",
+      "fill": "none",
+      "strokeDasharray": "6,3",
+      "strokeWidth": 1.0
+    }
+  ]
+}
