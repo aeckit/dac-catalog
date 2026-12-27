@@ -98,3 +98,37 @@ Follow **Single Source of Truth**: state every requirement once at the highest l
 - **Keep detail callouts brief**: Use concise noun phrases, not specification paragraphs.
 - **Avoid hardcoding site/code variables**: Parameterize dimensions or point outward (`PER PLAN` / `PER GEN. NOTES`).
 - **Use `metadata.notes` for context**: Record datum conventions and assumed code requirements in `metadata.notes` instead of cluttering the drawing canvas.
+
+---
+
+## 7. Sheet Cell Boundaries (`sheet_cell_bounds`)
+
+Every `CAD::Detail` (not `CAD::Construct`) should include a dashed boundary rectangle representing the usable viewport of a single detail cell on a standard **12-up ARCH D (`24" × 36"`, `4 × 3` grid)** sheet: **`7.0" W × 6.25" H` on paper** (after sheet margins, title block, cell gutters, and bottom detail title).
+
+### Usable Cell Dimensions in Model Inches (`paper / scaleRatio`)
+
+| Scale | Paper Ratio | Boundary (`width × height`) | Target Geometry Core (`~4.5" × 5.25"` paper) |
+|---|---|---|---|
+| `"3\" = 1'-0\""` | `1:4` (`0.25`) | **`28" × 25"`** | `~18" × 21"` |
+| `"1-1/2\" = 1'-0\""` | `1:8` (`0.125`) | **`56" × 50"`** | `~36" × 42"` |
+| `"1\" = 1'-0\""` | `1:12` (`0.0833`) | **`84" × 75"`** | `~54" × 63"` |
+| `"3/4\" = 1'-0\""` | `1:16` (`0.0625`) | **`112" × 100"`** | `~72" × 84"` |
+
+### How to Draw It
+- Add a `CAD::Shape::Rectangle` as the first entry in `geometry` using the fixed `componentId`: `"sheet_cell_bounds"` (so viewers/renderers can toggle its visibility later):
+  ```json
+  {
+    "componentId": "sheet_cell_bounds",
+    "type": "CAD::Shape::Rectangle",
+    "x": -20,
+    "y": -28,
+    "width": 56,
+    "height": 50,
+    "color": "auto",
+    "fill": "none",
+    "strokeWidth": 1.0,
+    "strokeDasharray": "6,4"
+  }
+  ```
+- **Frame the assembly**: Choose `(x, y)` so the cut geometry sits cleanly within the rectangle while reserving `~2.0"–2.5"` paper width (`16"–20"` at `1-1/2"`, `24"–30"` at `1"`) for exterior callout columns and `~0.5"–0.75"` for dimension tiers.
+- **Stay inside the box**: Keep all geometry, breaklines, dimensions, leaders, and callouts strictly within `"sheet_cell_bounds"`. Use breaklines to crop long runs—or step down one scale—rather than overflowing the boundary.
