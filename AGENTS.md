@@ -69,10 +69,32 @@ DaC models geometry in real-world units of **inches** (`1.0 = 1 inch`). Every do
 ## 5. Annotations & Dimensions
 
 - **Dimensions**:
-  - `offset`: Default `20` to `24` paper points from the measured geometry.
+  - `offset`: Default `20` to `24` paper points from the measured geometry; stack tiers inside-out (sub-dimensions closest, overall dimensions farthest, incrementing by ~`16`–`20` pt per tier).
   - `fontSize`: Standard `11` pt.
   - `format`: Set `"format": "architectural"` for standard feet-and-inches notation (e.g., `3'-6"`), or `"decimal"` where fractional decimals are preferred.
 - **Leaders & Text**:
   - Leader line `strokeWidth`: `1.0` pt.
   - `fontSize`: Standard `11` pt.
   - Use parametric expressions for centered labels (e.g., `"{parameters.lumberSize.width} / 2"`).
+- **Positioning & Layout**:
+  - **Exterior columns**: Place callouts outside the geometry/hatches in aligned left/right vertical columns (left-align text on the right, right-align on the left), grouped by the nearest side of the assembly.
+  - **Order & spacing**: Stack callouts top-to-bottom in the same vertical order as their targets with uniform vertical spacing so text never collides.
+  - **Clean leaders**: Never cross leaders; route straight horizontally or at ~`30°`–`60°` into a short horizontal landing tail. Use arrowheads for edges/lines and dots for material areas.
+  - **Non-collision**: Keep dimensions, leaders, and text clear of geometry, breakline jogs/masks, and each other.
+
+---
+
+## 6. Annotation Scope & Building Code Discipline
+
+Follow **Single Source of Truth**: state every requirement once at the highest level where it applies so catalog details remain reusable across jurisdictions and code editions.
+
+| Content Type | Where It Belongs | Examples |
+|---|---|---|
+| **Local geometry, clearances, & layer order** | **Detail Canvas** *(when annotating)* | Short noun-phrase labels (`4" CONC. SLAB`, `PT SILL PLATE`), local clearances (`6" MIN. TO GRADE`, `1/2" ISOLATION JOINT`), trade handoffs (`LAP WRB OVER FLASHING`), local code exceptions (`5/8" TYPE X GYP. BD.`) |
+| **Location-varying sizes, spacing, & elevations** | **Plan / Schedule** *(reference from detail)* | `REINF. PER PLAN`, `ANCHOR BOLT SPACING PER PLAN`, `DEPTH TO FROST LINE PER GEN. NOTES` |
+| **Project-wide specs, standards, & universal rules** | **General Notes** *(omit from detail canvas)* | Concrete `f'c` (`3,000 psi`), ASTM/ACI/IRC/IBC citations, rebar grade/cover/lap splices, soil bearing (`psf`), compaction (`95% Proctor`), frost depth |
+| **Design intent, datum, & code assumptions** | **`metadata.notes`** | Origin `(0, 0)` definition, assembly overview, assumed code or General Notes context |
+
+- **Keep detail callouts brief**: Use concise noun phrases, not specification paragraphs.
+- **Avoid hardcoding site/code variables**: Parameterize dimensions or point outward (`PER PLAN` / `PER GEN. NOTES`).
+- **Use `metadata.notes` for context**: Record datum conventions and assumed code requirements in `metadata.notes` instead of cluttering the drawing canvas.
