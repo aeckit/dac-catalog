@@ -14,7 +14,7 @@
     "notes": [
       "Solid filled dots flip contrast automatically between Paper theme (#000000) and Blueprint theme (#f8fafc) via var(--cad-stroke).",
       "Cartesian origin (0, 0) is located at the center of the bottom-left rebar.",
-      "Supports grid arrays from 1x1 up to 6x4 bars with independent horizontal and vertical spacing."
+      "Uses nested CAD::Array::Linear to generate exact gridX x gridY rebar grids with no unused hidden slots."
     ]
   },
   "scale": "1:1",
@@ -104,7 +104,7 @@
       "default": 2,
       "value": 2,
       "min": 1,
-      "max": 6,
+      "max": 12,
       "step": 1,
       "label": "Bars Across (gridX)"
     },
@@ -113,7 +113,7 @@
       "default": 1,
       "value": 1,
       "min": 1,
-      "max": 4,
+      "max": 12,
       "step": 1,
       "label": "Bars High (gridY)"
     },
@@ -136,244 +136,29 @@
   },
   "geometry": [
     {
-      "componentId": "bar_0_0",
-      "type": "CAD::Shape::Circle",
-      "cx": "0",
-      "cy": "0",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 0 && {parameters.gridY} > 0"
-    },
-    {
-      "componentId": "bar_1_0",
-      "type": "CAD::Shape::Circle",
-      "cx": "1 * {parameters.spacingX}",
-      "cy": "0",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 1 && {parameters.gridY} > 0"
-    },
-    {
-      "componentId": "bar_2_0",
-      "type": "CAD::Shape::Circle",
-      "cx": "2 * {parameters.spacingX}",
-      "cy": "0",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 2 && {parameters.gridY} > 0"
-    },
-    {
-      "componentId": "bar_3_0",
-      "type": "CAD::Shape::Circle",
-      "cx": "3 * {parameters.spacingX}",
-      "cy": "0",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 3 && {parameters.gridY} > 0"
-    },
-    {
-      "componentId": "bar_4_0",
-      "type": "CAD::Shape::Circle",
-      "cx": "4 * {parameters.spacingX}",
-      "cy": "0",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 4 && {parameters.gridY} > 0"
-    },
-    {
-      "componentId": "bar_5_0",
-      "type": "CAD::Shape::Circle",
-      "cx": "5 * {parameters.spacingX}",
-      "cy": "0",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 5 && {parameters.gridY} > 0"
-    },
-    {
-      "componentId": "bar_0_1",
-      "type": "CAD::Shape::Circle",
-      "cx": "0",
-      "cy": "1 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 0 && {parameters.gridY} > 1"
-    },
-    {
-      "componentId": "bar_1_1",
-      "type": "CAD::Shape::Circle",
-      "cx": "1 * {parameters.spacingX}",
-      "cy": "1 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 1 && {parameters.gridY} > 1"
-    },
-    {
-      "componentId": "bar_2_1",
-      "type": "CAD::Shape::Circle",
-      "cx": "2 * {parameters.spacingX}",
-      "cy": "1 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 2 && {parameters.gridY} > 1"
-    },
-    {
-      "componentId": "bar_3_1",
-      "type": "CAD::Shape::Circle",
-      "cx": "3 * {parameters.spacingX}",
-      "cy": "1 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 3 && {parameters.gridY} > 1"
-    },
-    {
-      "componentId": "bar_4_1",
-      "type": "CAD::Shape::Circle",
-      "cx": "4 * {parameters.spacingX}",
-      "cy": "1 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 4 && {parameters.gridY} > 1"
-    },
-    {
-      "componentId": "bar_5_1",
-      "type": "CAD::Shape::Circle",
-      "cx": "5 * {parameters.spacingX}",
-      "cy": "1 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 5 && {parameters.gridY} > 1"
-    },
-    {
-      "componentId": "bar_0_2",
-      "type": "CAD::Shape::Circle",
-      "cx": "0",
-      "cy": "2 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 0 && {parameters.gridY} > 2"
-    },
-    {
-      "componentId": "bar_1_2",
-      "type": "CAD::Shape::Circle",
-      "cx": "1 * {parameters.spacingX}",
-      "cy": "2 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 1 && {parameters.gridY} > 2"
-    },
-    {
-      "componentId": "bar_2_2",
-      "type": "CAD::Shape::Circle",
-      "cx": "2 * {parameters.spacingX}",
-      "cy": "2 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 2 && {parameters.gridY} > 2"
-    },
-    {
-      "componentId": "bar_3_2",
-      "type": "CAD::Shape::Circle",
-      "cx": "3 * {parameters.spacingX}",
-      "cy": "2 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 3 && {parameters.gridY} > 2"
-    },
-    {
-      "componentId": "bar_4_2",
-      "type": "CAD::Shape::Circle",
-      "cx": "4 * {parameters.spacingX}",
-      "cy": "2 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 4 && {parameters.gridY} > 2"
-    },
-    {
-      "componentId": "bar_5_2",
-      "type": "CAD::Shape::Circle",
-      "cx": "5 * {parameters.spacingX}",
-      "cy": "2 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 5 && {parameters.gridY} > 2"
-    },
-    {
-      "componentId": "bar_0_3",
-      "type": "CAD::Shape::Circle",
-      "cx": "0",
-      "cy": "3 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 0 && {parameters.gridY} > 3"
-    },
-    {
-      "componentId": "bar_1_3",
-      "type": "CAD::Shape::Circle",
-      "cx": "1 * {parameters.spacingX}",
-      "cy": "3 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 1 && {parameters.gridY} > 3"
-    },
-    {
-      "componentId": "bar_2_3",
-      "type": "CAD::Shape::Circle",
-      "cx": "2 * {parameters.spacingX}",
-      "cy": "3 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 2 && {parameters.gridY} > 3"
-    },
-    {
-      "componentId": "bar_3_3",
-      "type": "CAD::Shape::Circle",
-      "cx": "3 * {parameters.spacingX}",
-      "cy": "3 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 3 && {parameters.gridY} > 3"
-    },
-    {
-      "componentId": "bar_4_3",
-      "type": "CAD::Shape::Circle",
-      "cx": "4 * {parameters.spacingX}",
-      "cy": "3 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 4 && {parameters.gridY} > 3"
-    },
-    {
-      "componentId": "bar_5_3",
-      "type": "CAD::Shape::Circle",
-      "cx": "5 * {parameters.spacingX}",
-      "cy": "3 * {parameters.spacingY}",
-      "r": "{parameters.rebarSize.radius}",
-      "fill": "var(--cad-stroke, #000000)",
-      "strokeWidth": 0,
-      "visible": "{parameters.gridX} > 5 && {parameters.gridY} > 3"
+      "componentId": "rebar_grid",
+      "type": "CAD::Array::Linear",
+      "count": "{parameters.gridY}",
+      "dx": 0,
+      "dy": "{parameters.spacingY}",
+      "items": [
+        {
+          "type": "CAD::Array::Linear",
+          "count": "{parameters.gridX}",
+          "dx": "{parameters.spacingX}",
+          "dy": 0,
+          "items": [
+            {
+              "type": "CAD::Shape::Circle",
+              "cx": 0,
+              "cy": 0,
+              "r": "{parameters.rebarSize.radius}",
+              "fill": "var(--cad-stroke, #000000)",
+              "strokeWidth": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 }
