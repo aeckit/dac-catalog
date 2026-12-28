@@ -158,7 +158,7 @@
       "x2": "0 - {parameters.diameter.r}",
       "y2": "0 - {parameters.embedment}",
       "color": "auto",
-      "strokeDasharray": "4,3",
+      "strokeDasharray": "0.6,0.4",
       "strokeWidth": 2.0
     },
     {
@@ -169,7 +169,7 @@
       "x2": "{parameters.diameter.r}",
       "y2": "0 - {parameters.embedment}",
       "color": "auto",
-      "strokeDasharray": "4,3",
+      "strokeDasharray": "0.6,0.4",
       "strokeWidth": 2.0
     },
     {
@@ -180,7 +180,7 @@
       "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
       "y2": "0 - {parameters.embedment}",
       "color": "auto",
-      "strokeDasharray": "4,3",
+      "strokeDasharray": "0.6,0.4",
       "strokeWidth": 2.0,
       "visible": "{parameters.boltType.isHook} > 0"
     },
@@ -192,7 +192,7 @@
       "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
       "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
       "color": "auto",
-      "strokeDasharray": "4,3",
+      "strokeDasharray": "0.6,0.4",
       "strokeWidth": 2.0,
       "visible": "{parameters.boltType.isHook} > 0"
     },
@@ -204,7 +204,7 @@
       "x2": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
       "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
       "color": "auto",
-      "strokeDasharray": "4,3",
+      "strokeDasharray": "0.6,0.4",
       "strokeWidth": 2.0,
       "visible": "{parameters.boltType.isHook} > 0"
     },
@@ -216,7 +216,7 @@
       "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
       "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
       "color": "auto",
-      "strokeDasharray": "4,3",
+      "strokeDasharray": "0.6,0.4",
       "strokeWidth": 2.0,
       "visible": "{parameters.boltType.isHook} > 0"
     },
@@ -229,7 +229,7 @@
       "height": 0.25,
       "color": "auto",
       "fill": "none",
-      "strokeDasharray": "3,2",
+      "strokeDasharray": "0.5,0.35",
       "strokeWidth": 2.0,
       "visible": "{parameters.boltType.isHead} > 0"
     },
@@ -242,7 +242,7 @@
       "height": "{parameters.diameter.nutH}",
       "color": "auto",
       "fill": "none",
-      "strokeDasharray": "3,2",
+      "strokeDasharray": "0.5,0.35",
       "strokeWidth": 2.0,
       "visible": "{parameters.boltType.isHead} > 0"
     },
