@@ -115,7 +115,7 @@ Every `CAD::Detail` (not `CAD::Construct`) should include a dashed boundary rect
 | `"3/4\" = 1'-0\""` | `1:16` (`0.0625`) | **`112" × 100"`** | `~72" × 84"` |
 
 ### How to Draw It
-- Add a `CAD::Shape::Rectangle` as the first entry in `geometry` using the fixed `componentId`: `"sheet_cell_bounds"` (so viewers/renderers can toggle its visibility later):
+- Add a `CAD::Shape::Rectangle` as the first entry in `geometry` using the fixed `componentId`: `"sheet_cell_bounds"` with `"visible": false` by default (temporarily set `"visible": true` while verifying fit/layout, then return it to `"visible": false` before finalizing):
   ```json
   {
     "componentId": "sheet_cell_bounds",
@@ -127,7 +127,8 @@ Every `CAD::Detail` (not `CAD::Construct`) should include a dashed boundary rect
     "color": "auto",
     "fill": "none",
     "strokeWidth": 1.0,
-    "strokeDasharray": "6,4"
+    "strokeDasharray": "6,4",
+    "visible": false
   }
   ```
 - **Frame the assembly**: Choose `(x, y)` so the cut geometry sits cleanly within the rectangle while reserving `~2.0"–2.5"` paper width (`16"–20"` at `1-1/2"`, `24"–30"` at `1"`) for exterior callout columns and `~0.5"–0.75"` for dimension tiers.
