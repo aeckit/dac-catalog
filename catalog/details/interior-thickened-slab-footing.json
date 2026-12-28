@@ -5,30 +5,44 @@
   "metadata": {
     "id": "interior-thickened-slab-footing",
     "title": "Interior Load-Bearing Thickened Slab Detail",
-    "description": "Continuous single-pour interior thickened slab footing with 45-degree haunches, flexural and slab reinforcement, continuous vapor barrier, compacted granular base, and load-bearing wall framing.",
+    "description": "Structural single-pour interior thickened slab footing with 45-degree haunches, flexural and slab reinforcement, continuous vapor barrier, compacted granular base, anchored load-bearing wall framing, and structural sheathing.",
     "category": "Foundation",
     "tags": [
       "foundation",
       "slab",
       "thickened-slab",
       "interior",
+      "structural",
       "concrete",
       "wood",
       "residential"
     ],
     "notes": [
       "Origin (0, 0) is at the interior load-bearing wall centerline on the top surface of the concrete slab.",
-      "4\" concrete slab haunches symmetrically at 45 degrees into a 20\" wide, 12\" deep reinforced bearing zone without a cold joint.",
-      "Continuous vapor barrier and 4\" compacted granular capillary break wrap beneath the slab and thickened footing."
+      "4\" min. concrete slab haunches symmetrically at 45 degrees into a 1'-0\" min. wide, 1'-0\" min. deep reinforced bearing zone without a cold joint (dimensions are minimums U.N.O. on plan).",
+      "Assumes conditioned interior space (exterior frost depth does not govern interior footings; protect from freezing during construction per General Notes).",
+      "Concrete compressive strength, rebar grade, cover, lap splices, and soil bearing/compaction per General Notes; wall sheathing, nailing, anchorage, and reinforcement sizes/spacing per Plan."
     ]
   },
   "geometry": [
     {
+      "componentId": "sheet_cell_bounds",
+      "type": "CAD::Shape::Rectangle",
+      "x": -28,
+      "y": -27,
+      "width": 56,
+      "height": 50,
+      "color": "auto",
+      "fill": "none",
+      "strokeWidth": 1.0,
+      "strokeDasharray": "6,4"
+    },
+    {
       "componentId": "concrete_slab_top",
       "type": "CAD::Shape::Line",
-      "x1": -26,
+      "x1": -22.5,
       "y1": 0,
-      "x2": 26,
+      "x2": 22.5,
       "y2": 0,
       "color": "auto",
       "strokeWidth": 3.0
@@ -37,12 +51,12 @@
       "componentId": "concrete_slab_bottom",
       "type": "CAD::Shape::Polyline",
       "points": [
-        [-26, -4],
-        [-18, -4],
-        [-10, -12],
-        [10, -12],
-        [18, -4],
-        [26, -4]
+        [-22.5, -4],
+        [-14, -4],
+        [-6, -12],
+        [6, -12],
+        [14, -4],
+        [22.5, -4]
       ],
       "closed": false,
       "color": "auto",
@@ -53,11 +67,11 @@
       "componentId": "rebar_slab_continuous",
       "type": "ConstructReference",
       "constructId": "rebar-longitudinal.json",
-      "x": -26,
+      "x": -22.5,
       "y": -2.0,
       "rotation": 0,
       "parameterOverrides": {
-        "barLength": 52,
+        "barLength": 45,
         "leftHook": "none",
         "rightHook": "none"
       }
@@ -66,11 +80,11 @@
       "componentId": "rebar_footing_u_bar",
       "type": "ConstructReference",
       "constructId": "rebar-longitudinal.json",
-      "x": -8,
+      "x": -4.25,
       "y": -9.2,
       "rotation": 0,
       "parameterOverrides": {
-        "barLength": 16,
+        "barLength": 8.5,
         "hookLength": 5.5,
         "leftHook": "up",
         "rightHook": "up"
@@ -80,12 +94,12 @@
       "componentId": "rebar_footing_bottom_dots",
       "type": "ConstructReference",
       "constructId": "rebar-section.json",
-      "x": -6.0,
+      "x": -3.0,
       "y": -8.45,
       "rotation": 0,
       "parameterOverrides": {
         "rebarSize": "#5",
-        "gridX": 3,
+        "gridX": 2,
         "gridY": 1,
         "spacingX": 6
       }
@@ -94,243 +108,61 @@
       "componentId": "rebar_slab_dots_left",
       "type": "ConstructReference",
       "constructId": "rebar-section.json",
-      "x": -20.5,
+      "x": -17.0,
       "y": -2.45,
       "rotation": 0,
       "parameterOverrides": {
         "rebarSize": "#3",
         "gridX": 2,
         "gridY": 1,
-        "spacingX": 5.5
+        "spacingX": 5.0
       }
     },
     {
       "componentId": "rebar_slab_dots_right",
       "type": "ConstructReference",
       "constructId": "rebar-section.json",
-      "x": 15.0,
+      "x": 12.0,
       "y": -2.45,
       "rotation": 0,
       "parameterOverrides": {
         "rebarSize": "#3",
         "gridX": 2,
         "gridY": 1,
-        "spacingX": 5.5
+        "spacingX": 5.0
       }
     },
     {
       "componentId": "vapor_barrier_continuous",
       "type": "CAD::Shape::Polyline",
       "points": [
-        [-26, -4.4],
-        [-18.2, -4.4],
-        [-10.2, -12.4],
-        [10.2, -12.4],
-        [18.2, -4.4],
-        [26, -4.4]
+        [-22.5, -4.4],
+        [-14.2, -4.4],
+        [-6.2, -12.4],
+        [6.2, -12.4],
+        [14.2, -4.4],
+        [22.5, -4.4]
       ],
       "closed": false,
       "color": "auto",
       "fill": "none",
-      "strokeDasharray": "6,3",
+      "strokeDasharray": "1.5,0.75",
       "strokeWidth": 1.0
     },
     {
       "componentId": "granular_base_bottom",
       "type": "CAD::Shape::Polyline",
       "points": [
-        [-26, -8.4],
-        [-19.8, -8.4],
-        [-11.8, -16.4],
-        [11.8, -16.4],
-        [19.8, -8.4],
-        [26, -8.4]
+        [-22.5, -8.4],
+        [-15.8, -8.4],
+        [-7.8, -16.4],
+        [7.8, -16.4],
+        [15.8, -8.4],
+        [22.5, -8.4]
       ],
       "closed": false,
       "color": "auto",
       "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_left_1",
-      "type": "CAD::Shape::Polyline",
-      "points": [[-21.2, -7.7], [-20.4, -6.8], [-19.8, -7.8]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_left_2",
-      "type": "CAD::Shape::Circle",
-      "cx": -18.5,
-      "cy": -6.8,
-      "r": 0.35,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_left_3",
-      "type": "CAD::Shape::Polyline",
-      "points": [[-16.4, -9.8], [-15.6, -9.0], [-15.0, -9.9]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_left_4",
-      "type": "CAD::Shape::Circle",
-      "cx": -13.0,
-      "cy": -13.0,
-      "r": 0.35,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_1",
-      "type": "CAD::Shape::Polyline",
-      "points": [[-9.2, -15.5], [-8.4, -14.6], [-7.8, -15.6]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_2",
-      "type": "CAD::Shape::Circle",
-      "cx": -5.6,
-      "cy": -14.0,
-      "r": 0.3,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_3",
-      "type": "CAD::Shape::Polyline",
-      "points": [[-3.4, -15.6], [-2.6, -14.7], [-2.0, -15.7]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_4",
-      "type": "CAD::Shape::Circle",
-      "cx": 0.5,
-      "cy": -14.2,
-      "r": 0.35,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_5",
-      "type": "CAD::Shape::Polyline",
-      "points": [[2.8, -15.5], [3.6, -14.6], [4.2, -15.6]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_6",
-      "type": "CAD::Shape::Circle",
-      "cx": 6.4,
-      "cy": -14.0,
-      "r": 0.3,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_center_7",
-      "type": "CAD::Shape::Polyline",
-      "points": [[8.2, -15.6], [9.0, -14.7], [9.6, -15.7]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_right_1",
-      "type": "CAD::Shape::Circle",
-      "cx": 13.0,
-      "cy": -13.0,
-      "r": 0.35,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_right_2",
-      "type": "CAD::Shape::Polyline",
-      "points": [[15.0, -9.9], [15.8, -9.0], [16.4, -9.8]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_right_3",
-      "type": "CAD::Shape::Circle",
-      "cx": 18.5,
-      "cy": -6.8,
-      "r": 0.35,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "gravel_right_4",
-      "type": "CAD::Shape::Polyline",
-      "points": [[19.8, -7.8], [20.6, -6.8], [21.2, -7.7]],
-      "closed": true,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "earth_hatch_1",
-      "type": "CAD::Shape::Line",
-      "x1": -8.0,
-      "y1": -16.6,
-      "x2": -9.8,
-      "y2": -18.4,
-      "color": "auto",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "earth_hatch_2",
-      "type": "CAD::Shape::Line",
-      "x1": -3.0,
-      "y1": -16.6,
-      "x2": -4.8,
-      "y2": -18.4,
-      "color": "auto",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "earth_hatch_3",
-      "type": "CAD::Shape::Line",
-      "x1": 2.0,
-      "y1": -16.6,
-      "x2": 0.2,
-      "y2": -18.4,
-      "color": "auto",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "earth_hatch_4",
-      "type": "CAD::Shape::Line",
-      "x1": 7.0,
-      "y1": -16.6,
-      "x2": 5.2,
-      "y2": -18.4,
-      "color": "auto",
       "strokeWidth": 1.0
     },
     {
@@ -368,7 +200,7 @@
       "x1": -2.75,
       "y1": 1.5,
       "x2": -2.75,
-      "y2": 17,
+      "y2": 18,
       "color": "auto",
       "strokeWidth": 2.0
     },
@@ -378,86 +210,64 @@
       "x1": 2.75,
       "y1": 1.5,
       "x2": 2.75,
-      "y2": 17,
+      "y2": 18,
       "color": "auto",
       "strokeWidth": 2.0
     },
     {
-      "componentId": "drywall_left",
+      "componentId": "shearwall_sheathing",
       "type": "CAD::Shape::Rectangle",
       "x": -3.25,
-      "y": 0.5,
+      "y": 0,
       "width": 0.5,
-      "height": 16.5,
+      "height": 18,
       "color": "auto",
       "fill": "none",
       "strokeWidth": 2.0
     },
     {
-      "componentId": "drywall_right",
-      "type": "CAD::Shape::Rectangle",
-      "x": 2.75,
-      "y": 0.5,
-      "width": 0.5,
-      "height": 16.5,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 2.0
+      "componentId": "sheathing_nail_1",
+      "type": "ConstructReference",
+      "constructId": "nail.json",
+      "x": -3.25,
+      "y": 0.75,
+      "rotation": 0,
+      "parameterOverrides": {
+        "nailSize": "8d"
+      }
     },
     {
-      "componentId": "baseboard_left",
-      "type": "CAD::Shape::Rectangle",
-      "x": -3.75,
-      "y": 0.5,
-      "width": 0.5,
-      "height": 3.5,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
+      "componentId": "sheathing_nail_2",
+      "type": "ConstructReference",
+      "constructId": "nail.json",
+      "x": -3.25,
+      "y": 5.5,
+      "rotation": 0,
+      "parameterOverrides": {
+        "nailSize": "8d"
+      }
     },
     {
-      "componentId": "baseboard_right",
-      "type": "CAD::Shape::Rectangle",
-      "x": 3.25,
-      "y": 0.5,
-      "width": 0.5,
-      "height": 3.5,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "finish_floor_left",
-      "type": "CAD::Shape::Rectangle",
-      "x": -26,
-      "y": 0,
-      "width": 23.25,
-      "height": 0.5,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
-    },
-    {
-      "componentId": "finish_floor_right",
-      "type": "CAD::Shape::Rectangle",
-      "x": 2.75,
-      "y": 0,
-      "width": 23.25,
-      "height": 0.5,
-      "color": "auto",
-      "fill": "none",
-      "strokeWidth": 1.0
+      "componentId": "sheathing_nail_3",
+      "type": "ConstructReference",
+      "constructId": "nail.json",
+      "x": -3.25,
+      "y": 10.5,
+      "rotation": 0,
+      "parameterOverrides": {
+        "nailSize": "8d"
+      }
     },
     {
       "componentId": "breakline_wall_top",
       "type": "ConstructReference",
       "constructId": "breakline.json",
       "x": 0,
-      "y": 14,
+      "y": 15.5,
       "rotation": 0,
       "parameterOverrides": {
-        "length": 12,
-        "maskHeight": 5,
+        "length": 11,
+        "maskHeight": 4,
         "maskSide": "top",
         "scale": "1-1/2\" = 1'-0\""
       }
@@ -466,12 +276,12 @@
       "componentId": "breakline_slab_left",
       "type": "ConstructReference",
       "constructId": "breakline.json",
-      "x": -22,
-      "y": -4.2,
+      "x": -19.5,
+      "y": -4.6,
       "rotation": 90,
       "parameterOverrides": {
-        "length": 14,
-        "maskHeight": 6,
+        "length": 10.5,
+        "maskHeight": 3.5,
         "maskSide": "top",
         "scale": "1-1/2\" = 1'-0\""
       }
@@ -480,15 +290,158 @@
       "componentId": "breakline_slab_right",
       "type": "ConstructReference",
       "constructId": "breakline.json",
-      "x": 22,
-      "y": -4.2,
+      "x": 19.5,
+      "y": -4.6,
       "rotation": 90,
       "parameterOverrides": {
-        "length": 14,
-        "maskHeight": 6,
+        "length": 10.5,
+        "maskHeight": 3.5,
         "maskSide": "bottom",
         "scale": "1-1/2\" = 1'-0\""
       }
+    },
+    {
+      "componentId": "dim_footing_depth_datum",
+      "type": "CAD::Shape::Line",
+      "x1": 6.2,
+      "y1": -12,
+      "x2": 19.5,
+      "y2": -12,
+      "color": "auto",
+      "strokeDasharray": "0.75,0.5",
+      "strokeWidth": 1.0
+    },
+    {
+      "componentId": "dim_footing_width",
+      "type": "CAD::Annotation::Dimension",
+      "x1": 6,
+      "y1": -12,
+      "x2": -6,
+      "y2": -12,
+      "offset": 58,
+      "format": "architectural",
+      "suffix": " MIN.",
+      "secondaryText": "U.N.O.",
+      "fontSize": 11
+    },
+    {
+      "componentId": "dim_footing_depth",
+      "type": "CAD::Annotation::Dimension",
+      "x1": 19.5,
+      "y1": 0,
+      "x2": 19.5,
+      "y2": -12,
+      "offset": 36,
+      "format": "architectural",
+      "suffix": " MIN.",
+      "secondaryText": "U.N.O.",
+      "fontSize": 11
+    },
+    {
+      "componentId": "leader_bearing_wall",
+      "type": "CAD::Annotation::Leader",
+      "x": -3.25,
+      "y": 11.5,
+      "dx": -0.5875,
+      "dy": 0,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "INT. LOAD-BEARING WALL\nW/ STRUCT. SHEATHING\nAND NAILING PER PLAN"
+    },
+    {
+      "componentId": "leader_bottom_plate",
+      "type": "CAD::Annotation::Leader",
+      "x": -1.6,
+      "y": 0.75,
+      "dx": -0.795,
+      "dy": 0.36,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "PT BOTTOM PLATE"
+    },
+    {
+      "componentId": "leader_anchorage",
+      "type": "CAD::Annotation::Leader",
+      "x": 0.44,
+      "y": 2.0,
+      "dx": 1.28,
+      "dy": 1.44,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "ANCHORAGE PER PLAN\n(CIP OR POST-INST.)"
+    },
+    {
+      "componentId": "leader_monolithic_slab",
+      "type": "CAD::Annotation::Leader",
+      "x": 4.8,
+      "y": -1.8,
+      "dx": 0.735,
+      "dy": 1.0,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "4\" MIN. MONOLITHIC\nCONC. SLAB W/ CONT.\nREINF. PER PLAN"
+    },
+    {
+      "componentId": "leader_vapor_barrier",
+      "type": "CAD::Annotation::Leader",
+      "x": -10.0,
+      "y": -8.6,
+      "dx": -0.35,
+      "dy": -0.52,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "CONT. VAPOR\nBARRIER"
+    },
+    {
+      "componentId": "leader_gravel_base",
+      "type": "CAD::Annotation::Leader",
+      "x": -9.0,
+      "y": -12.4,
+      "dx": -0.475,
+      "dy": -0.68,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "4\" MIN. WASHED\nGRAVEL BASE"
+    },
+    {
+      "componentId": "leader_haunch",
+      "type": "CAD::Annotation::Leader",
+      "x": 10.2,
+      "y": -7.8,
+      "dx": 0.35,
+      "dy": -0.8,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "45° HAUNCH\n(TYP.)"
+    },
+    {
+      "componentId": "leader_footing_reinf",
+      "type": "CAD::Annotation::Leader",
+      "x": 3.74,
+      "y": -8.69,
+      "dx": 1.16,
+      "dy": -1.24,
+      "shoulderLength": 0.18,
+      "strokeWidth": 1.0,
+      "fontSize": 11,
+      "text": "FOOTING BARS /\nTIES PER PLAN"
+    },
+    {
+      "componentId": "note_uno_dimensions",
+      "type": "CAD::Annotation::Text",
+      "x": 0,
+      "y": -25.2,
+      "text": "NOTE: DIMENSIONS SHOWN ARE MINIMUMS UNLESS NOTED OTHERWISE (U.N.O.) ON PLAN.",
+      "fontSize": 10,
+      "textAnchor": "middle",
+      "dominantBaseline": "central"
     }
   ]
 }
