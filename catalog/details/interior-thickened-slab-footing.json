@@ -35,7 +35,8 @@
       "color": "auto",
       "fill": "none",
       "strokeWidth": 1.0,
-      "strokeDasharray": "6,4"
+      "strokeDasharray": "6,4",
+      "visible": false
     },
     {
       "componentId": "concrete_slab_top",
