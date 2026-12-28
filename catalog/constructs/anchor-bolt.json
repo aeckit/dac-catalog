@@ -17,7 +17,7 @@
     "notes": [
       "Origin (0, 0) is at the top surface of concrete (underside of sill gasket or sill plate) along the bolt centerline.",
       "Embedded shaft and J-hook or headed anchor below y = 0 render dashed to indicate cast-in-place embedment.",
-      "Defaults follow IRC minimum residential sill anchorage (1/2\" diameter, 7\" embedment)."
+      "Defaults follow IRC minimum residential sill anchorage (1/2\" diameter, 7\" embedment); conditional J-hook and headed anchor variants use CAD::Array::Linear (count 0 or 1) so inactive variants emit no hidden shapes."
     ]
   },
   "parameters": {
@@ -173,78 +173,84 @@
       "strokeWidth": 2.0
     },
     {
-      "componentId": "j_hook_top",
-      "type": "CAD::Shape::Line",
-      "x1": "{parameters.hookDirection.dir} * {parameters.diameter.r}",
-      "y1": "0 - {parameters.embedment}",
-      "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
-      "y2": "0 - {parameters.embedment}",
-      "color": "auto",
-      "strokeDasharray": "0.6,0.4",
-      "strokeWidth": 2.0,
-      "visible": "{parameters.boltType.isHook} > 0"
+      "componentId": "j_hook_assembly",
+      "type": "CAD::Array::Linear",
+      "count": "{parameters.boltType.isHook}",
+      "dx": 0,
+      "dy": 0,
+      "items": [
+        {
+          "type": "CAD::Shape::Line",
+          "x1": "{parameters.hookDirection.dir} * {parameters.diameter.r}",
+          "y1": "0 - {parameters.embedment}",
+          "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
+          "y2": "0 - {parameters.embedment}",
+          "color": "auto",
+          "strokeDasharray": "0.6,0.4",
+          "strokeWidth": 2.0
+        },
+        {
+          "type": "CAD::Shape::Line",
+          "x1": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
+          "y1": "0 - ({parameters.embedment} + {parameters.diameter.d})",
+          "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
+          "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
+          "color": "auto",
+          "strokeDasharray": "0.6,0.4",
+          "strokeWidth": 2.0
+        },
+        {
+          "type": "CAD::Shape::Line",
+          "x1": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
+          "y1": "0 - {parameters.embedment}",
+          "x2": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
+          "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
+          "color": "auto",
+          "strokeDasharray": "0.6,0.4",
+          "strokeWidth": 2.0
+        },
+        {
+          "type": "CAD::Shape::Line",
+          "x1": "{parameters.hookDirection.dir} * {parameters.hookLength}",
+          "y1": "0 - {parameters.embedment}",
+          "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
+          "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
+          "color": "auto",
+          "strokeDasharray": "0.6,0.4",
+          "strokeWidth": 2.0
+        }
+      ]
     },
     {
-      "componentId": "j_hook_bottom",
-      "type": "CAD::Shape::Line",
-      "x1": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
-      "y1": "0 - ({parameters.embedment} + {parameters.diameter.d})",
-      "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
-      "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
-      "color": "auto",
-      "strokeDasharray": "0.6,0.4",
-      "strokeWidth": 2.0,
-      "visible": "{parameters.boltType.isHook} > 0"
-    },
-    {
-      "componentId": "j_hook_corner_vertical",
-      "type": "CAD::Shape::Line",
-      "x1": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
-      "y1": "0 - {parameters.embedment}",
-      "x2": "0 - ({parameters.hookDirection.dir} * {parameters.diameter.r})",
-      "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
-      "color": "auto",
-      "strokeDasharray": "0.6,0.4",
-      "strokeWidth": 2.0,
-      "visible": "{parameters.boltType.isHook} > 0"
-    },
-    {
-      "componentId": "j_hook_end_cap",
-      "type": "CAD::Shape::Line",
-      "x1": "{parameters.hookDirection.dir} * {parameters.hookLength}",
-      "y1": "0 - {parameters.embedment}",
-      "x2": "{parameters.hookDirection.dir} * {parameters.hookLength}",
-      "y2": "0 - ({parameters.embedment} + {parameters.diameter.d})",
-      "color": "auto",
-      "strokeDasharray": "0.6,0.4",
-      "strokeWidth": 2.0,
-      "visible": "{parameters.boltType.isHook} > 0"
-    },
-    {
-      "componentId": "headed_washer",
-      "type": "CAD::Shape::Rectangle",
-      "x": "0 - ({parameters.diameter.nutW} * 0.9)",
-      "y": "0 - ({parameters.embedment} + 0.25)",
-      "width": "{parameters.diameter.nutW} * 1.8",
-      "height": 0.25,
-      "color": "auto",
-      "fill": "none",
-      "strokeDasharray": "0.5,0.35",
-      "strokeWidth": 2.0,
-      "visible": "{parameters.boltType.isHead} > 0"
-    },
-    {
-      "componentId": "headed_bolt_head",
-      "type": "CAD::Shape::Rectangle",
-      "x": "0 - ({parameters.diameter.nutW} / 2)",
-      "y": "0 - ({parameters.embedment} + 0.25 + {parameters.diameter.nutH})",
-      "width": "{parameters.diameter.nutW}",
-      "height": "{parameters.diameter.nutH}",
-      "color": "auto",
-      "fill": "none",
-      "strokeDasharray": "0.5,0.35",
-      "strokeWidth": 2.0,
-      "visible": "{parameters.boltType.isHead} > 0"
+      "componentId": "headed_anchor_assembly",
+      "type": "CAD::Array::Linear",
+      "count": "{parameters.boltType.isHead}",
+      "dx": 0,
+      "dy": 0,
+      "items": [
+        {
+          "type": "CAD::Shape::Rectangle",
+          "x": "0 - ({parameters.diameter.nutW} * 0.9)",
+          "y": "0 - ({parameters.embedment} + 0.25)",
+          "width": "{parameters.diameter.nutW} * 1.8",
+          "height": 0.25,
+          "color": "auto",
+          "fill": "none",
+          "strokeDasharray": "0.5,0.35",
+          "strokeWidth": 2.0
+        },
+        {
+          "type": "CAD::Shape::Rectangle",
+          "x": "0 - ({parameters.diameter.nutW} / 2)",
+          "y": "0 - ({parameters.embedment} + 0.25 + {parameters.diameter.nutH})",
+          "width": "{parameters.diameter.nutW}",
+          "height": "{parameters.diameter.nutH}",
+          "color": "auto",
+          "fill": "none",
+          "strokeDasharray": "0.5,0.35",
+          "strokeWidth": 2.0
+        }
+      ]
     },
     {
       "componentId": "shaft_through_plate",
