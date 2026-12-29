@@ -5,7 +5,7 @@
   "metadata": {
     "id": "interior-thickened-slab-footing",
     "title": "Interior Load-Bearing Thickened Slab Detail",
-    "description": "Structural single-pour interior thickened slab footing with 45-degree haunches, flexural and slab reinforcement, continuous vapor barrier, compacted granular base, anchored load-bearing wall framing, and structural sheathing.",
+    "description": "Structural single-pour interior thickened slab footing with 45-degree haunches, continuous slab and longitudinal footing reinforcement, continuous vapor barrier, compacted granular base, anchored load-bearing wall framing, and structural sheathing.",
     "category": "Foundation",
     "tags": [
       "foundation",
@@ -19,9 +19,10 @@
     ],
     "notes": [
       "Origin (0, 0) is at the interior load-bearing wall centerline on the top surface of the concrete slab.",
-      "4\" min. concrete slab haunches symmetrically at 45 degrees into a 1'-0\" min. wide, 1'-0\" min. deep reinforced bearing zone without a cold joint (dimensions are minimums U.N.O. on plan).",
+      "4\" min. concrete slab haunches symmetrically at 45 degrees into a 1'-0\" min. wide, 1'-0\" min. deep thickened bearing zone without a cold joint (dimensions are minimums U.N.O. on plan).",
+      "Reinforced with continuous upper slab reinforcement and continuous longitudinal bottom footing bars (3\" min. bottom cover); anchor bolt drawn at 7\" min. embedment per 2024 IRC R403.1.6 / IBC 2308.3.1.",
       "Assumes conditioned interior space (exterior frost depth does not govern interior footings; protect from freezing during construction per General Notes).",
-      "Concrete compressive strength, rebar grade, cover, lap splices, and soil bearing/compaction per General Notes; wall sheathing, nailing, anchorage, and reinforcement sizes/spacing per Plan."
+      "Concrete compressive strength, rebar grade, cover, lap splices, and soil bearing/compaction per General Notes; wall sheathing, nailing, anchorage schedule, and reinforcement sizes/spacing per Plan."
     ]
   },
   "geometry": [
@@ -78,25 +79,11 @@
       }
     },
     {
-      "componentId": "rebar_footing_u_bar",
-      "type": "ConstructReference",
-      "constructId": "rebar-longitudinal.json",
-      "x": -4.25,
-      "y": -9.2,
-      "rotation": 0,
-      "parameterOverrides": {
-        "barLength": 8.5,
-        "hookLength": 5.5,
-        "leftHook": "up",
-        "rightHook": "up"
-      }
-    },
-    {
       "componentId": "rebar_footing_bottom_dots",
       "type": "ConstructReference",
       "constructId": "rebar-section.json",
       "x": -3.0,
-      "y": -8.45,
+      "y": -8.7,
       "rotation": 0,
       "parameterOverrides": {
         "rebarSize": "#5",
@@ -106,31 +93,17 @@
       }
     },
     {
-      "componentId": "rebar_slab_dots_left",
+      "componentId": "rebar_slab_transverse_dots",
       "type": "ConstructReference",
       "constructId": "rebar-section.json",
-      "x": -17.0,
+      "x": -15.0,
       "y": -2.45,
       "rotation": 0,
       "parameterOverrides": {
         "rebarSize": "#3",
-        "gridX": 2,
+        "gridX": 6,
         "gridY": 1,
-        "spacingX": 5.0
-      }
-    },
-    {
-      "componentId": "rebar_slab_dots_right",
-      "type": "ConstructReference",
-      "constructId": "rebar-section.json",
-      "x": 12.0,
-      "y": -2.45,
-      "rotation": 0,
-      "parameterOverrides": {
-        "rebarSize": "#3",
-        "gridX": 2,
-        "gridY": 1,
-        "spacingX": 5.0
+        "spacingX": 6.0
       }
     },
     {
@@ -187,7 +160,7 @@
       "parameterOverrides": {
         "diameter": "1/2\"",
         "boltType": "j-bolt",
-        "embedment": 5.5,
+        "embedment": 7,
         "plateThickness": 1.5,
         "projection": 2.75,
         "hookLength": 2.0,
@@ -367,19 +340,19 @@
       "type": "CAD::Annotation::Leader",
       "x": 0.44,
       "y": 2.0,
-      "dx": 1.28,
+      "dx": 1.15,
       "dy": 1.44,
       "shoulderLength": 0.18,
       "strokeWidth": 1.0,
       "fontSize": 11,
-      "text": "ANCHORAGE PER PLAN\n(CIP OR POST-INST.)"
+      "text": "ANCHOR BOLT — 7\" MIN.\nEMBED. (SEE SCHED.)"
     },
     {
       "componentId": "leader_monolithic_slab",
       "type": "CAD::Annotation::Leader",
       "x": 4.8,
       "y": -1.8,
-      "dx": 0.735,
+      "dx": 0.605,
       "dy": 1.0,
       "shoulderLength": 0.18,
       "strokeWidth": 1.0,
@@ -425,14 +398,14 @@
     {
       "componentId": "leader_footing_reinf",
       "type": "CAD::Annotation::Leader",
-      "x": 3.74,
-      "y": -8.69,
-      "dx": 1.16,
+      "x": 3.31,
+      "y": -8.7,
+      "dx": 1.05,
       "dy": -1.24,
       "shoulderLength": 0.18,
       "strokeWidth": 1.0,
       "fontSize": 11,
-      "text": "FOOTING BARS /\nTIES PER PLAN"
+      "text": "CONT. LONGIT.\nBARS PER PLAN"
     },
     {
       "componentId": "note_uno_dimensions",
