@@ -11,7 +11,7 @@ Live Gallery: **[aeckit.github.io/dac-catalog](https://aeckit.github.io/dac-cata
 - **Architectural Specs & Notes**: Integrated specification notes and metadata for every assembly.
 - **One-Click Exports**:
   - **Copy JSON**: Ready to drop into the VS Code extension or web editor.
-  - **Export SVG**: Clean vector drawings for reports or documentation.
+  - **Export SVG, PNG, & JPEG**: Clean, auto-fitted vector and raster drawings for reports or documentation.
   - **Open in Playground**: [COMING SOON] Deep-link any detail directly into the full playground editor.
 
 ## Adding to the Catalog

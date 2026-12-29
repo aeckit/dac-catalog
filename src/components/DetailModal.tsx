@@ -7,9 +7,9 @@ import {
   DacZoomControls,
   DacPlaybackControls,
   useDac,
+  type ExportFormat,
 } from '@aeckit/dac-solid';
-import { renderSolvedDetail, PaperTheme, BlueprintTheme } from '@aeckit/dac-renderer-svg';
-import { solveDetailDocument } from '@aeckit/dac-json-solver';
+import { PaperTheme, BlueprintTheme } from '@aeckit/dac-renderer-svg';
 import { X, Copy, Check, Download } from './icons';
 
 export interface DetailModalProps {
@@ -43,9 +43,10 @@ function ModalContent(props: {
   nestedDocs?: Map<string, any>;
   onClose: () => void;
 }) {
-  const { doc } = useDac();
+  const { doc, downloadExport } = useDac();
   const [viewMode, setViewMode] = createSignal<'form' | 'json'>('form');
   const [copied, setCopied] = createSignal(false);
+  const [exportingFormat, setExportingFormat] = createSignal<ExportFormat | null>(null);
 
   const handleCopyJson = async () => {
     const currentDoc = doc();
@@ -59,27 +60,19 @@ function ModalContent(props: {
     }
   };
 
-  const handleExportSvg = () => {
-    const currentDoc = doc();
-    if (!currentDoc) return;
+  const handleExport = async (format: ExportFormat) => {
+    if (!doc() || exportingFormat()) return;
 
+    setExportingFormat(format);
     try {
-      const resolver = (id: string) => props.nestedDocs?.get(id);
-      const solved = solveDetailDocument(currentDoc, 24, 18, resolver);
-      const svgTheme = props.theme === 'dark' ? BlueprintTheme : PaperTheme;
-      const svgString = renderSolvedDetail(solved, false, svgTheme);
-
-      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${props.item.id || 'detail'}.svg`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+      await downloadExport(props.item.id || 'detail', {
+        format,
+        width: 2000,
+      });
     } catch (err) {
-      console.error('Failed to export SVG:', err);
+      console.error(`Failed to export ${format.toUpperCase()}:`, err);
+    } finally {
+      setExportingFormat(null);
     }
   };
 
@@ -207,25 +200,34 @@ function ModalContent(props: {
 
           {/* Bottom Actions Bar */}
           <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col gap-2 font-mono">
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleCopyJson}
-                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
-              >
-                {copied() ? <Check class="w-3.5 h-3.5 text-emerald-500" /> : <Copy class="w-3.5 h-3.5" />}
-                {copied() ? 'Copied JSON!' : 'Copy JSON'}
-              </button>
+            <button
+              type="button"
+              onClick={handleCopyJson}
+              class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
+            >
+              {copied() ? <Check class="w-3.5 h-3.5 text-emerald-500" /> : <Copy class="w-3.5 h-3.5" />}
+              {copied() ? 'Copied JSON!' : 'Copy JSON'}
+            </button>
 
-              <button
-                type="button"
-                onClick={handleExportSvg}
-                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
-                title="Export SVG"
-              >
-                <Download class="w-3.5 h-3.5" />
-                SVG
-              </button>
+            <div class="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { format: 'svg', label: 'SVG', title: 'Export SVG' },
+                  { format: 'png', label: 'PNG', title: 'Export PNG' },
+                  { format: 'jpeg', label: 'JPEG', title: 'Export JPEG' },
+                ] as const
+              ).map(({ format, label, title }) => (
+                <button
+                  type="button"
+                  onClick={() => handleExport(format)}
+                  disabled={exportingFormat() !== null}
+                  class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-wait text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors shadow-xs"
+                  title={title}
+                >
+                  <Download class="w-3.5 h-3.5" />
+                  {exportingFormat() === format ? '...' : label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
