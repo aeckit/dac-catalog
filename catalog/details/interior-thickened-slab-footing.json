@@ -406,16 +406,6 @@
       "strokeWidth": 1.0,
       "fontSize": 11,
       "text": "CONT. LONGIT.\nBARS PER PLAN"
-    },
-    {
-      "componentId": "note_uno_dimensions",
-      "type": "CAD::Annotation::Text",
-      "x": 0,
-      "y": -25.2,
-      "text": "NOTE: DIMENSIONS SHOWN ARE MINIMUMS UNLESS NOTED OTHERWISE (U.N.O.) ON PLAN.",
-      "fontSize": 10,
-      "textAnchor": "middle",
-      "dominantBaseline": "central"
     }
   ]
 }

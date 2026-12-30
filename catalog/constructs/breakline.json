@@ -11,7 +11,7 @@
       "symbol"
     ],
     "notes": [
-      "Annotative breakline maintains a physical ~3/8\" paper width and ~5/16\" amplitude across detail scales.",
+      "Annotative breakline maintains a compact ~7/32\" paper width and ~5/32\" amplitude across detail scales, with an optional jogScale multiplier for fine-tuning.",
       "One-sided wipeout polygon masks out truncated assemblies beyond the breakline without obscuring the retained detail.",
       "Continuous polyline stroke eliminates joint gaps and supports rotation (0-360 deg) and selectable mask side."
     ]
@@ -61,6 +61,15 @@
       "max": 360,
       "label": "Rotation"
     },
+    "jogScale": {
+      "type": "number",
+      "default": 1,
+      "value": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.1,
+      "label": "Zigzag Scale"
+    },
     "scale": {
       "type": "string",
       "default": "1-1/2\" = 1'-0\"",
@@ -71,48 +80,48 @@
           "label": "1:1 (Full size)",
           "value": "1:1",
           "variables": {
-            "jogWidth": 0.375,
-            "jogHeight": 0.3125
+            "jogWidth": 0.22,
+            "jogHeight": 0.16
           }
         },
         {
           "label": "3\" = 1'-0\" (1/4 scale)",
           "value": "3\" = 1'-0\"",
           "variables": {
-            "jogWidth": 1.5,
-            "jogHeight": 1.25
+            "jogWidth": 0.88,
+            "jogHeight": 0.64
           }
         },
         {
           "label": "1-1/2\" = 1'-0\" (1/8 scale)",
           "value": "1-1/2\" = 1'-0\"",
           "variables": {
-            "jogWidth": 3.0,
-            "jogHeight": 2.5
+            "jogWidth": 1.76,
+            "jogHeight": 1.28
           }
         },
         {
           "label": "1\" = 1'-0\" (1/12 scale)",
           "value": "1\" = 1'-0\"",
           "variables": {
-            "jogWidth": 4.5,
-            "jogHeight": 3.75
+            "jogWidth": 2.64,
+            "jogHeight": 1.92
           }
         },
         {
           "label": "3/4\" = 1'-0\" (1/16 scale)",
           "value": "3/4\" = 1'-0\"",
           "variables": {
-            "jogWidth": 6.0,
-            "jogHeight": 5.0
+            "jogWidth": 3.52,
+            "jogHeight": 2.56
           }
         },
         {
           "label": "1/2\" = 1'-0\" (1/24 scale)",
           "value": "1/2\" = 1'-0\"",
           "variables": {
-            "jogWidth": 9.0,
-            "jogHeight": 7.5
+            "jogWidth": 5.28,
+            "jogHeight": 3.84
           }
         }
       ]
@@ -128,20 +137,20 @@
           "(0 - ({parameters.length} / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "(0 - ({parameters.scale.jogWidth} / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)",
-          "(0 - ({parameters.scale.jogWidth} / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)"
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)",
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "(0 - ({parameters.scale.jogWidth} / 6)) * Math.cos({parameters.rotation} * Math.PI / 180) - ({parameters.scale.jogHeight} / 2) * Math.sin({parameters.rotation} * Math.PI / 180)",
-          "(0 - ({parameters.scale.jogWidth} / 6)) * Math.sin({parameters.rotation} * Math.PI / 180) + ({parameters.scale.jogHeight} / 2) * Math.cos({parameters.rotation} * Math.PI / 180)"
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 6)) * Math.cos({parameters.rotation} * Math.PI / 180) - (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2) * Math.sin({parameters.rotation} * Math.PI / 180)",
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 6)) * Math.sin({parameters.rotation} * Math.PI / 180) + (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2) * Math.cos({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "({parameters.scale.jogWidth} / 6) * Math.cos({parameters.rotation} * Math.PI / 180) - (0 - ({parameters.scale.jogHeight} / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)",
-          "({parameters.scale.jogWidth} / 6) * Math.sin({parameters.rotation} * Math.PI / 180) + (0 - ({parameters.scale.jogHeight} / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)"
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 6) * Math.cos({parameters.rotation} * Math.PI / 180) - (0 - (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)",
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 6) * Math.sin({parameters.rotation} * Math.PI / 180) + (0 - (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "({parameters.scale.jogWidth} / 2) * Math.cos({parameters.rotation} * Math.PI / 180)",
-          "({parameters.scale.jogWidth} / 2) * Math.sin({parameters.rotation} * Math.PI / 180)"
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 2) * Math.cos({parameters.rotation} * Math.PI / 180)",
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 2) * Math.sin({parameters.rotation} * Math.PI / 180)"
         ],
         [
           "({parameters.length} / 2) * Math.cos({parameters.rotation} * Math.PI / 180)",
@@ -170,20 +179,20 @@
           "(0 - ({parameters.length} / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "(0 - ({parameters.scale.jogWidth} / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)",
-          "(0 - ({parameters.scale.jogWidth} / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)"
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)",
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "(0 - ({parameters.scale.jogWidth} / 6)) * Math.cos({parameters.rotation} * Math.PI / 180) - ({parameters.scale.jogHeight} / 2) * Math.sin({parameters.rotation} * Math.PI / 180)",
-          "(0 - ({parameters.scale.jogWidth} / 6)) * Math.sin({parameters.rotation} * Math.PI / 180) + ({parameters.scale.jogHeight} / 2) * Math.cos({parameters.rotation} * Math.PI / 180)"
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 6)) * Math.cos({parameters.rotation} * Math.PI / 180) - (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2) * Math.sin({parameters.rotation} * Math.PI / 180)",
+          "(0 - (({parameters.scale.jogWidth} * {parameters.jogScale}) / 6)) * Math.sin({parameters.rotation} * Math.PI / 180) + (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2) * Math.cos({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "({parameters.scale.jogWidth} / 6) * Math.cos({parameters.rotation} * Math.PI / 180) - (0 - ({parameters.scale.jogHeight} / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)",
-          "({parameters.scale.jogWidth} / 6) * Math.sin({parameters.rotation} * Math.PI / 180) + (0 - ({parameters.scale.jogHeight} / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)"
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 6) * Math.cos({parameters.rotation} * Math.PI / 180) - (0 - (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2)) * Math.sin({parameters.rotation} * Math.PI / 180)",
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 6) * Math.sin({parameters.rotation} * Math.PI / 180) + (0 - (({parameters.scale.jogHeight} * {parameters.jogScale}) / 2)) * Math.cos({parameters.rotation} * Math.PI / 180)"
         ],
         [
-          "({parameters.scale.jogWidth} / 2) * Math.cos({parameters.rotation} * Math.PI / 180)",
-          "({parameters.scale.jogWidth} / 2) * Math.sin({parameters.rotation} * Math.PI / 180)"
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 2) * Math.cos({parameters.rotation} * Math.PI / 180)",
+          "(({parameters.scale.jogWidth} * {parameters.jogScale}) / 2) * Math.sin({parameters.rotation} * Math.PI / 180)"
         ],
         [
           "({parameters.length} / 2) * Math.cos({parameters.rotation} * Math.PI / 180)",
