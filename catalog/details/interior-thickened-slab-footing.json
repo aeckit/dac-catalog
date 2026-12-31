@@ -40,6 +40,54 @@
       "visible": false
     },
     {
+      "componentId": "earth_subgrade",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-22.5, -8.4],
+        [-15.8, -8.4],
+        [-7.8, -16.4],
+        [7.8, -16.4],
+        [15.8, -8.4],
+        [22.5, -8.4],
+        [22.5, -10.6],
+        [16.7, -10.6],
+        [8.7, -18.6],
+        [-8.7, -18.6],
+        [-16.7, -10.6],
+        [-22.5, -10.6]
+      ],
+      "closed": true,
+      "color": "transparent",
+      "fill": "none",
+      "strokeWidth": 0,
+      "hatch": "Earth",
+      "hatchScale": 0.85
+    },
+    {
+      "componentId": "granular_base_hatch",
+      "type": "CAD::Shape::Polyline",
+      "points": [
+        [-22.5, -4.4],
+        [-14.2, -4.4],
+        [-6.2, -12.4],
+        [6.2, -12.4],
+        [14.2, -4.4],
+        [22.5, -4.4],
+        [22.5, -8.4],
+        [15.8, -8.4],
+        [7.8, -16.4],
+        [-7.8, -16.4],
+        [-15.8, -8.4],
+        [-22.5, -8.4]
+      ],
+      "closed": true,
+      "color": "transparent",
+      "fill": "var(--cad-bg, #ffffff)",
+      "strokeWidth": 0,
+      "hatch": "Gravel",
+      "hatchScale": 0.45
+    },
+    {
       "componentId": "concrete_slab_top",
       "type": "CAD::Shape::Line",
       "x1": -22.5,
@@ -251,10 +299,10 @@
       "type": "ConstructReference",
       "constructId": "breakline.json",
       "x": -19.5,
-      "y": -4.6,
+      "y": -5.2,
       "rotation": 90,
       "parameterOverrides": {
-        "length": 10.5,
+        "length": 12.2,
         "maskHeight": 3.5,
         "maskSide": "top",
         "scale": "1-1/2\" = 1'-0\""
@@ -265,10 +313,10 @@
       "type": "ConstructReference",
       "constructId": "breakline.json",
       "x": 19.5,
-      "y": -4.6,
+      "y": -5.2,
       "rotation": 90,
       "parameterOverrides": {
-        "length": 10.5,
+        "length": 12.2,
         "maskHeight": 3.5,
         "maskSide": "bottom",
         "scale": "1-1/2\" = 1'-0\""
@@ -292,7 +340,7 @@
       "y1": -12,
       "x2": -6,
       "y2": -12,
-      "offset": 58,
+      "offset": 80,
       "format": "architectural",
       "suffix": " MIN.",
       "secondaryText": "U.N.O.",
